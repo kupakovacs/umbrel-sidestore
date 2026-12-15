@@ -1,0 +1,28 @@
+manifestVersion: 1
+id: sidestorekkb-cups-web
+name: CUPS Web
+tagline: Manage printers and print from your browser
+icon: https://raw.githubusercontent.com/hanxi/cups-web/master/website/logo.png
+category: Network
+version: "0.2.32"
+port: 1180
+description: >-
+  A web-based printing service built on CUPS. Manage printers, submit print jobs,
+  and print documents from your browser. Supports network printers, AirPrint,
+  and USB printers.
+developer: hanxi
+website: https://github.com/hanxi/cups-web
+submitter: kupakovacsb
+submission: https://github.com/kupakovacs/umbrel-sidestore
+repo: https://github.com/hanxi/cups-web
+support: https://github.com/hanxi/cups-web/issues
+gallery:
+  - https://raw.githubusercontent.com/hanxi/cups-web/master/docs/screenshots/print-preview-desktop.png
+  - https://raw.githubusercontent.com/hanxi/cups-web/master/docs/screenshots/scan-desktop.png
+  - https://raw.githubusercontent.com/hanxi/cups-web/master/docs/screenshots/drivers-desktop.png
+releaseNotes: >-
+  Adds configurable default print presets.
+dependencies: []
+path: ""
+defaultUsername: admin
+defaultPassword: admin

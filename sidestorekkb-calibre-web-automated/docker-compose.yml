@@ -3,7 +3,7 @@ version: "4.0.8"
 services:
   calibre-web-automated:
     image: crocodilestick/calibre-web-automated:latest
-    container_name: calibre-web-automated
+    container_name: sidestorekkb-calibre-web-automated
     environment:
       # Only change these if you know what you're doing
       - PUID=1000
@@ -20,14 +20,14 @@ services:
       - CWA_PORT_OVERRIDE=8083
     volumes:
       # CW users migrating should stop their existing CW instance, make a copy of the config folder, and bind that here to carry over all of their user settings ect.
-      - /path/to/config/folder:/config
+      - ${APP_DATA_DIR}/config:/config
       # This is an ingest dir, NOT a library one. Anything added here will be automatically added to your library according to the settings you have configured in CWA Settings page. All files placed here are REMOVED AFTER PROCESSING
-      - /path/to/the/folder/you/want/to/use/for/book/ingest:/cwa-book-ingest
+      - ${APP_DATA_DIR}/ingest:/cwa-book-ingest
       # If you don't have an existing library, CWA will automatically create one at the bind provided here
-      - /path/to/your/calibre/library:/calibre-library
+      - ${APP_DATA_DIR}/library:/calibre-library
       # If you use calibre plugins, you can bind your plugins folder here to have CWA attempt to add them to its workflow (WIP)
-      # If you are starting with a fresh install, you also need to copy customize.py.json to the Calibre config volume above, in /path/to/config/folder/.config/calibre/customize.py.json, see the note below for more info
-      - /path/to/your/calibre/plugins/folder:/config/.config/calibre/plugins
+      # For a fresh install, copy customize.py.json to ${APP_DATA_DIR}/config/.config/calibre/customize.py.json.
+      - ${APP_DATA_DIR}/plugins:/config/.config/calibre/plugins
     ports:
       # Change the first number to change the port you want to access the Web UI, not the second
       - 8083:8083

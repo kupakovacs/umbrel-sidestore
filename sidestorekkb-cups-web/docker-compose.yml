@@ -1,0 +1,32 @@
+version: "0.2.32"
+
+services:
+  cups-web:
+    image: hanxi/cups-web:v0.2.32
+    container_name: sidestorekkb-cups-web
+    user: root
+    hostname: CUPS
+    network_mode: host
+    security_opt:
+      - apparmor:unconfined
+    environment:
+      CUPSADMIN: print
+      CUPSPASSWORD: print
+      TZ: Etc/UTC
+      LISTEN_ADDR: ":1180"
+      SCAN_DIR: /scans
+    volumes:
+      - ${APP_DATA_DIR}/cups:/etc/cups
+      - ${APP_DATA_DIR}/data:/data
+      - ${APP_DATA_DIR}/uploads:/uploads
+      - ${APP_DATA_DIR}/scans:/scans
+      - ${APP_DATA_DIR}/drivers:/opt/cups-drivers/data
+      - /dev/bus/usb:/dev/bus/usb
+      - /run/udev:/run/udev:ro
+    tmpfs:
+      - /run/dbus
+      - /run/avahi-daemon
+    device_cgroup_rules:
+      - "c 189:* rmw"
+    privileged: true
+    restart: unless-stopped
