@@ -1,9 +1,9 @@
-version: "1.6.1"
+version: "1.8.0"
 
 services:
   shelfmark:
     image: ghcr.io/calibrain/shelfmark:latest
-    container_name: shelfmark
+    container_name: sidestorekkb-shelfmark
     environment:
       PUID: 1000
       PGID: 1000
@@ -11,7 +11,7 @@ services:
       - 8084:8084
     restart: unless-stopped
     volumes:
-      - /path/to/books:/books # Default destination for book downloads
-      - /path/to/config:/config # App configuration
+      - ${APP_DATA_DIR}/books:/books # Default destination for book downloads
+      - ${APP_DATA_DIR}/config:/config # App configuration
       # Required for torrent / usenet - path must match your download client's volume exactly
       # - /path/to/downloads:/path/to/downloads
